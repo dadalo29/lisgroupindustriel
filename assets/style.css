@@ -1,17 +1,18 @@
 /* Layout : site multipage clair inspiré de Le Roy Logistique — fond brume coupé en diagonale, photos verticales arrondies en duo avec cadre orange décalé, grands panneaux bleu nuit arrondis, mots-clés surlignés */
-@font-face{font-family:"D-DIN";src:url(D-DIN-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"D-DIN";src:url(D-DIN.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"D-DIN";src:url(D-DIN-Bold.ttf) format("truetype");font-weight:600 700;font-display:swap}
 :root{
   --nuit:#0B2B40; --nuit-2:#123C57; --orange:#FF4F14; --orange-txt:#D83F09; --orange-hl:rgba(255,79,20,.28);
-  --brume:#F2F4F6; --brume-2:#E6EBEF; --blanc:#FFFFFF; --encre:#14232E; --gris:#55646F; --filet:#DCE3E8;
+  --brume:#F2F4F6; --brume-2:#E6EBEF; --blanc:#FFFFFF; --encre:#14232E; --gris:#52687E; --filet:#DCE3E8;
   --on-nuit:#E8EEF2; --on-nuit-2:#A9BCC8;
   --f-display:"D-DIN","Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;
-  --f-body:"Poppins","Segoe UI",Arial,sans-serif;
+  --f-body:"D-DIN","Segoe UI",Arial,sans-serif;
   --wrap:1160px; --r:22px;
   color-scheme:light;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--blanc);color:var(--encre);font-family:var(--f-body);font-size:15.5px;line-height:1.7;-webkit-font-smoothing:antialiased}
+body{background:var(--blanc);color:var(--encre);font-family:var(--f-body);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--nuit)}
 a{color:inherit}
 img{display:block;max-width:100%}
@@ -329,3 +330,10 @@ footer ul a:hover{color:#fff}
 .legal nav{display:flex;gap:16px;flex-wrap:wrap}
 .form-legal{grid-column:1/-1;font-size:12px;color:var(--on-nuit-2)}
 .form-legal a{color:#fff}
+
+/* Charte LIS : étapes à 4 et 5 colonnes, encadré de règle */
+.steps.s4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.steps.s5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:1100px){.steps.s5{grid-template-columns:repeat(3,minmax(0,1fr))}.steps.s4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){.steps.s4,.steps.s5{grid-template-columns:1fr}}
+.rule{border:2px solid var(--orange);border-radius:var(--r);padding:22px 26px;margin-top:28px;font-family:var(--f-display);font-weight:700;font-size:clamp(18px,2vw,23px);line-height:1.3;color:var(--nuit);background:#fff}
